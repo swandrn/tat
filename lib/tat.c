@@ -1,4 +1,3 @@
-#define _GNU_SOURCE
 #include "tat.h"
 #include "vterm.h"
 #include <errno.h>
@@ -346,7 +345,6 @@ int tat_start_program(tat_session *session, const char *program_path,
   }
 
   if (atomic_load(&session->running)) {
-
     errno = EBUSY;
     return -1;
   }
@@ -487,7 +485,7 @@ int tat_send_key(tat_session *session, unsigned char key) {
     return -1;
   }
 
-  if (key < 0 || key > 127) {
+  if (key > 127) {
     errno = EINVAL;
     return -1;
   }
@@ -506,8 +504,8 @@ int tat_send_string(tat_session *session, const char *s) {
 
   size_t s_len = strlen(s);
 
-  for (int i = 0; i < s_len; i++) {
-    if (s[i] < 0 || s[i] > 127) {
+  for (size_t i = 0; i < s_len; i++) {
+    if ((unsigned char)s[i] > 127) {
       errno = EINVAL;
       return -1;
     }

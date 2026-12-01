@@ -1,3 +1,4 @@
+#define TAT_IMPLEMENTATION
 #include "tat.h"
 #include <assert.h>
 #include <errno.h>
@@ -19,7 +20,7 @@ int main(void) {
 
   assert(tat_start_program(session, "/usr/bin/top", "top") == 0);
 
-  assert(tat_send_key(session, 1000) < 0);
+  assert(tat_send_key(session, (unsigned char)1000) < 0);
   assert(errno == EINVAL);
   errno = 0;
 

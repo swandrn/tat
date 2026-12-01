@@ -2,6 +2,7 @@
 // Starting two programs can be useful if two TUIs need to talk to each other,
 // or one depends on the other
 //
+#define TAT_IMPLEMENTATION
 #include "tat.h"
 #include <assert.h>
 #include <stdio.h>

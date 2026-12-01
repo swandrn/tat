@@ -1,3 +1,4 @@
+#define TAT_IMPLEMENTATION
 #include "tat.h"
 #include <assert.h>
 #include <stdio.h>

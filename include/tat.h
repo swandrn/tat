@@ -1,4 +1,6 @@
-#pragma once
+#ifndef TAT_H_INCLUDED
+#define TAT_H_INCLUDED
+
 #include <fcntl.h>
 #include <pthread.h>
 #include <stdbool.h>
@@ -11,7 +13,7 @@
   } while (0)
 #else
 #define TAT_ERROR(...) ((void)0)
-#endif
+#endif // TAT_ENABLE_DEBUG
 
 #define TAT_KEY_BACKSPACE 127
 #define TAT_KEY_TAB '\t'
@@ -54,3 +56,5 @@ int tat_send_string(tat_session *session, const char *s);
 // Find a string in the terminal. Returns true if found within `timeout_ms`
 // else false
 bool tat_expect_string(tat_session *session, const char *s, int timeout_ms);
+
+#endif // TAT_H_INCLUDED
