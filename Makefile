@@ -1,4 +1,5 @@
-INCDIRS=-Itat/
+INCDIRS += -Itat/
+INCDIRS += -Ivendor/vterm/include/
 
 SRCDIRS += tests/expect_string
 SRCDIRS += tests/send_key
@@ -41,4 +42,4 @@ clean:
 	rm -rf $(BUILDDIR)
 
 compdb:
-	@bear --output $(BUILDDIR)/compile_commands.json -- $(MAKE) -B
+	@printf '%s\n' $(CFLAGS) > compile_flags.txt
