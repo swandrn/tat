@@ -15,6 +15,7 @@ CFLAGS += -D_GNU_SOURCE
 CFLAGS += $(INCDIRS)
 CFLAGS += $(OPT)
 CFLAGS += $(DEPFLAGS)
+CFLAGS += -fsanitize=address
 
 CFILES=$(foreach D, $(SRCDIRS), $(wildcard $(D)/*.c))
 

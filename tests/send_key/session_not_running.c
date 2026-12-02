@@ -23,6 +23,7 @@ int main(void) {
   assert(tat_send_key(session, 't') == 0);
 
   tat_session_destroy(session);
+  session = NULL;
 
   assert(tat_send_key(session, 't') < 0);
   assert(errno == EINVAL);

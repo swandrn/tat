@@ -42,6 +42,7 @@ struct tat_session {
   char viewer_terminal_name[32];
 
   pthread_t master_reader_thread;
+  bool _master_reader_thread_created;
   pthread_mutex_t master_write_lock;
   pthread_mutex_t vterm_lock;
 
@@ -316,7 +317,10 @@ void tat_session_destroy(tat_session *session) {
 
   atomic_store(&session->running, false);
 
-  pthread_join(session->master_reader_thread, NULL);
+  if (session->_master_reader_thread_created) {
+    pthread_join(session->master_reader_thread, NULL);
+    session->_master_reader_thread_created = false;
+  }
 
   if (session->child_pid > 0) {
     kill(session->child_pid, SIGKILL);
@@ -474,6 +478,8 @@ int tat_start_program(tat_session *session, const char *program_path,
     errno = err;
     return -1;
   }
+
+  session->_master_reader_thread_created = true;
 
   return 0;
 }

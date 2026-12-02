@@ -34,6 +34,7 @@ typedef struct {
 
 tat_session *tat_session_create(tat_config *config);
 
+// `session` should be set to `NULL` after calling `tat_session_destroy`.
 void tat_session_destroy(tat_session *session);
 
 // Starts the program provided by `program_path` and `program_name`. Returns 0
